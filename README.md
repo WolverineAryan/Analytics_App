@@ -49,6 +49,29 @@ Open `http://localhost:3000`:
 | `GET` | `/api/sessions/:sessionId/events` | Fetches the ordered event timeline for a specific session |
 | `GET` | `/api/urls` | Lists distinct tracked page URLs with click counts |
 | `GET` | `/api/heatmap?url=...` | Fetches click coordinates and viewport metadata for a URL |
+| `GET` | `/api/sites` | Lists registered live websites and their verification/event counts |
+| `POST` | `/api/sites` | Registers a live website URL and generates a `site_id` snippet |
+| `GET` | `/api/preview?url=...` | Proxies a live external page for the heatmap preview iframe |
+
+---
+
+## Deployment Guide (Free Tier)
+
+1. **Database (MongoDB Atlas):**
+   - Create a free M0 cluster on [MongoDB Atlas](https://www.mongodb.com/atlas), add a database user, allow network access (`0.0.0.0/0` for Render), and copy your `MONGODB_URI`.
+2. **Backend (Render):**
+   - Create a new **Web Service** on [Render](https://render.com) pointing to this GitHub repo with **Root Directory** = `backend`.
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm start`
+   - **Environment Variables:**
+     - `MONGODB_URI`: `<your-atlas-connection-string>`
+     - `USE_IN_MEMORY_DB`: `false`
+     - `DEMO_URL`: `https://<your-vercel-domain>.vercel.app/demo`
+3. **Frontend (Vercel):**
+   - Import the repo on [Vercel](https://vercel.com) with **Root Directory** = `frontend`.
+   - **Environment Variables:**
+     - `NEXT_PUBLIC_API_URL`: `https://<your-render-backend>.onrender.com`
+   - Deploy! Your dashboard, `/demo` store, and `/sites` live website registry are now live.
 
 ---
 

@@ -269,12 +269,21 @@ export default function HeatmapPage() {
               </a>
             )}
           </div>
-          <div className="font-mono text-[#71717A]">
-            {loading
-              ? "Loading..."
-              : clicks.length === 0 && selectedSiteObj
-                ? "0 recorded clicks — embed tracker.js on this site to capture clicks"
-                : `${clicks.length} recorded clicks`}
+          <div className="flex items-center gap-4 font-mono text-[#71717A]">
+            {mode === "density" && (
+              <div className="hidden sm:flex items-center gap-1.5 text-[10px]">
+                <span>Low</span>
+                <span className="h-2 w-14 rounded-full bg-gradient-to-r from-[#FF4F00]/15 via-[#FF8A00]/55 to-[#FF4F00]" />
+                <span>High</span>
+              </div>
+            )}
+            <span>
+              {loading
+                ? "Loading..."
+                : clicks.length === 0 && selectedSiteObj
+                  ? "0 recorded clicks — embed tracker.js on this site to capture clicks"
+                  : `${clicks.length} recorded clicks`}
+            </span>
           </div>
         </div>
 

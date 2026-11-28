@@ -126,6 +126,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
         {children}
       </main>
+
+      {/* Subtle Structural Footer */}
+      <footer className="border-t border-[#E4E4E7] bg-[#FFFFFF] py-3 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-[#71717A]">
+          <div className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF4F00]" />
+            <span>PULSE // Session &amp; Heatmap Telemetry</span>
+          </div>
+          <div>
+            SDK: <code className="text-[#18181B]">{API_BASE}/tracker.js</code>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -2,6 +2,9 @@
   "name": "analytics-backend",
   "version": "1.0.0",
   "description": "CausalFunnel User Analytics Backend API & Tracker SDK",
+  "engines": {
+    "node": ">=18"
+  },
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

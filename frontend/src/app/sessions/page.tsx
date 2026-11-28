@@ -270,6 +270,7 @@ export default function SessionsPage() {
                         {session.event_count} events
                       </div>
                       <div className="text-[10px] font-mono text-[#71717A] mt-1">
+                        {session.page_views}v · {session.clicks}c ·{" "}
                         {formatTime(session.last_seen)}
                       </div>
                     </div>
